@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: frank-api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: frank-api-interface
+              uri: ${FRANK_API_INTERFACE_URL:http://localhost:8090}
+              predicates:
+              - Path=/**
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: 0
+server:
+  port: ${SERVER_PORT:8123}
+dubbo:
+  application:
+    name: ${spring.application.name}
+    qos-enable: false
+  registry:
+    address: nacos://${NACOS_HOST:nacos}:${NACOS_PORT:8848}
+  consumer:
+    check: false
